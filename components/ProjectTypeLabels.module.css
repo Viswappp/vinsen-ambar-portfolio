@@ -1,0 +1,89 @@
+/* Vinsen Ambar — Project type labels. Scoped to Projects gallery cards. */
+.labels {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  min-height: 27px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #cfd6e0;
+  background: #eef2f8;
+  color: #35445b;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.025em;
+  line-height: 1.15;
+  white-space: nowrap;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.symbol {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  border: 1.5px solid currentColor;
+}
+
+/* Browser-window motif. */
+.website .symbol {
+  width: 12px;
+  height: 10px;
+  border-radius: 2px;
+}
+.website .symbol::after {
+  content: "";
+  position: absolute;
+  inset: 2px auto auto 0;
+  width: 100%;
+  border-top: 1px solid currentColor;
+  opacity: .7;
+}
+
+/* Smartphone motif. */
+.mobile {
+  background: #edf7f5;
+  border-color: #c6ded8;
+  color: #28685b;
+}
+.mobile .symbol {
+  width: 8px;
+  height: 13px;
+  border-radius: 2px;
+}
+.mobile .symbol::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 1px;
+  bottom: 1px;
+  left: 2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Theme V4.1's single source of truth is html[data-theme="dark"]. */
+:global(html[data-theme="dark"]) .website {
+  background: #202b3a;
+  border-color: #42546e;
+  color: #d6e4fc;
+}
+:global(html[data-theme="dark"]) .mobile {
+  background: #18312d;
+  border-color: #37675e;
+  color: #bcf3e3;
+}
+
+@media (max-width: 480px) {
+  .labels { gap: 6px; margin-top: 11px; }
+  .badge { font-size: 10px; min-height: 26px; padding: 5px 9px; }
+}

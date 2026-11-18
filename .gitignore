@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+.vercel/
+
+# Local configuration and caches
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+Thumbs.db
+*.log
+
+# Local patch backups should never enter GitHub
+*.backup*

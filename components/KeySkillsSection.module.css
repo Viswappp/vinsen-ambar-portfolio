@@ -1,0 +1,226 @@
+/* Skills is self-contained: no modifications to app/globals.css required. */
+.section {
+  background: #0a0a0a;
+  color: #f9f9f8;
+  padding: clamp(72px, 7.5vw, 108px) 0 86px;
+}
+.container { position: relative; }
+.heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 54px;
+  align-items: end;
+  margin-bottom: 42px;
+}
+.eyebrow {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #666;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: .12em;
+  color: #dfdfdf;
+}
+.title {
+  font-weight: 800;
+  font-size: clamp(43px, 5.8vw, 82px);
+  line-height: 1.02;
+  letter-spacing: -.075em;
+  max-width: 870px;
+  margin: 25px 0 0;
+}
+.title span { color: #848484; }
+.intro { padding: 0 0 6px; }
+.intro strong { font-size: 10px; letter-spacing: .13em; color: #ddd; }
+.intro p { font-size: 14px; line-height: 1.6; color: #a5a5a5; margin: 13px 0 0; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.card {
+  position: relative;
+  min-width: 0;
+  min-height: 252px;
+  padding: 25px 26px 28px;
+  border: 1px solid #414141;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  overflow: hidden;
+  background: #0c0c0c;
+  transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.card:hover { background: #161616; border-color: #858585; transform: translateY(-3px); }
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at top left, rgba(255,255,255,.055), transparent 70%);
+  transition: opacity .25s ease;
+}
+.card:hover::before { opacity: 1; }
+.cardTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.icon { display: inline-flex; align-items: center; justify-content: center; width: 43px; height: 43px; color: #f0f0f0; }
+.icon svg { width: 34px; height: 34px; }
+.number { padding-top: 7px; color: #979797; font-size: 10px; line-height: 1; letter-spacing: .11em; white-space: nowrap; }
+.cardContent { margin-top: auto; padding-right: 12px; }
+.card h3 { color: #fff; font-size: clamp(17px, 1.7vw, 22px); line-height: 1.18; letter-spacing: -.035em; font-weight: 750; margin: 0 0 12px; }
+.card p { color: #aaa; line-height: 1.6; font-size: 13px; margin: 0; max-width: 365px; }
+.decorativeArrow { position: absolute; right: 24px; bottom: 18px; font-size: 18px; color: #858585; pointer-events: none; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; padding-right: 8px; }
+.tags span { border-radius: 999px; border: 1px solid #414141; padding: 7px 10px; font-size: 9px; color: #d2d2d2; letter-spacing: .06em; line-height: 1; }
+/* Last item occupies the remaining row; see .skillsPanel rule below. */
+.card:last-child { grid-column: span 2; }
+.card:last-child .cardContent { padding-right: 26px; }
+.card:last-child p { max-width: 560px; }
+.footerNote { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 32px 0 0; font-size: 10px; font-weight: 700; letter-spacing: .12em; color: #858585; }
+.footerNote span { color: #eaeaea; }
+@media (max-width: 1024px) {
+  .heading { grid-template-columns: 1fr 260px; gap: 30px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { min-height: 235px; }
+}
+@media (max-width: 700px) {
+  .section { padding: 64px 0 70px; }
+  .heading { display: block; margin-bottom: 30px; }
+  .title { font-size: clamp(38px, 9.5vw, 57px); margin-top: 23px; }
+  .intro { margin-top: 25px; max-width: 400px; }
+  .intro p { font-size: 13px; }
+  .grid { grid-template-columns: 1fr; gap: 10px; }
+  .card, .card:last-child { grid-column: auto; min-height: 210px; padding: 22px 22px 29px; }
+  .card h3 { font-size: 20px; }
+  .card p { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card::before { transition: none; }
+  .card:hover { transform: none; }
+}
+
+/* ===== Skills / Tools: native, no-JavaScript tab switcher ===== */
+.tabRoot { position: relative; }
+.tabRadio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 30px;
+  border-top: 1px solid #303030;
+  padding-top: 22px;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 19px;
+  min-height: 46px;
+  border: 1px solid #505050;
+  border-radius: 999px;
+  color: #cbcbcb;
+  background: #101010;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+.tab:hover { border-color: #aaa; color: #fff; }
+.tabCount { opacity: .68; font-size: 10px; font-weight: 600; }
+.skillsRadio:checked ~ .tabs .skillsTab,
+.toolsRadio:checked ~ .tabs .toolsTab {
+  color: #101010;
+  background: #f7f7f7;
+  border-color: #f7f7f7;
+}
+.skillsRadio:focus-visible ~ .tabs .skillsTab,
+.toolsRadio:focus-visible ~ .tabs .toolsTab { outline: 2px solid #fff; outline-offset: 4px; }
+.toolsPanel { display: none; }
+.skillsRadio:checked ~ .panels .skillsPanel { display: block; }
+.skillsRadio:checked ~ .panels .toolsPanel { display: none; }
+.toolsRadio:checked ~ .panels .skillsPanel { display: none; }
+.toolsRadio:checked ~ .panels .toolsPanel { display: block; }
+
+/* The final skills card fills the last row after the obsolete Tools card is removed. */
+.skillsPanel .card:last-child { grid-column: 1 / -1; min-height: 205px; }
+.skillsPanel .card:last-child .cardContent { padding-right: 20px; }
+.skillsPanel .card:last-child p { max-width: 650px; }
+.toolsHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 28px;
+  margin: 3px 0 28px;
+}
+.toolsKicker { color: #a5a5a5; font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+.toolsHeading h3 { font-size: clamp(27px, 3.4vw, 45px); letter-spacing: -.06em; line-height: 1.05; margin: 12px 0 0; }
+.toolsHeading h3 span { color: #888; }
+.toolsHeading p { max-width: 325px; margin: 0; color: #aaa; font-size: 13px; line-height: 1.65; }
+.toolsGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.toolCard {
+  min-width: 0;
+  min-height: 222px;
+  padding: 24px;
+  background: #0d0d0d;
+  border: 1px solid #414141;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.toolCard:hover { background: #171717; border-color: #888; transform: translateY(-2px); }
+.toolCardTop { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.toolIcon { color: #f8f8f8; width: 43px; height: 43px; display: inline-flex; align-items: center; justify-content: center; }
+.toolIcon svg { width: 33px; height: 33px; }
+.toolBody { margin-top: auto; padding-top: 28px; }
+.toolGroup { font-size: 9px; letter-spacing: .12em; font-weight: 700; color: #a2a2a2; }
+.toolBody h4 { margin: 10px 0 8px; color: #fff; font-weight: 750; font-size: clamp(16px, 1.6vw, 21px); letter-spacing: -.035em; line-height: 1.2; }
+.toolBody p { margin: 0; color: #a7a7a7; font-size: 12px; line-height: 1.55; }
+@media (max-width: 1080px) {
+  .toolsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+  .toolsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolsHeading { align-items: start; flex-direction: column; gap: 12px; }
+}
+@media (max-width: 700px) {
+  .skillsPanel .card:last-child { grid-column: auto; }
+  .tabs { padding-top: 18px; gap: 9px; margin-bottom: 24px; }
+  .tab { min-height: 44px; padding: 13px 17px; font-size: 12px; }
+  .toolsGrid { grid-template-columns: 1fr; gap: 10px; }
+  .toolCard { min-height: 186px; padding: 22px; }
+  .toolsHeading h3 { font-size: clamp(30px, 8vw, 45px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab, .toolCard { transition: none; }
+  .toolCard:hover { transform: none; }
+}
+
+/* VINSEN THEME PATCH START — Skills / Tools */
+:global(html[data-theme="dark"]) .section { background: #0a0b0d; }
+:global(html[data-theme="dark"]) .card,
+:global(html[data-theme="dark"]) .toolCard { background: #15161a; border-color: #464850; }
+:global(html[data-theme="dark"]) .card:hover,
+:global(html[data-theme="dark"]) .toolCard:hover { background: #22242a; border-color: #9799a2; }
+:global(html[data-theme="dark"]) .tab { background: #181a1f; border-color: #50535b; }
+/* VINSEN THEME PATCH END — Skills / Tools */
+
+/* VINSEN THEME V3 SKILLS — START */
+:global(html[data-theme="dark"]) .section,
+:global(html[data-theme="dark"]) .section { background: #090a0c !important; }
+:global(html[data-theme="dark"]) .card,
+:global(html[data-theme="dark"]) .toolCard,
+:global(html[data-theme="dark"]) .card,
+:global(html[data-theme="dark"]) .toolCard {
+  background: #17191e !important; border-color: #41444b !important;
+}
+/* VINSEN THEME V3 SKILLS — END */

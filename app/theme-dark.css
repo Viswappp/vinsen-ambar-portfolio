@@ -1,0 +1,180 @@
+/* Vinsen Ambar — Opt-in Dark Theme (Bright stays unchanged).
+   Applied globally via html[data-theme="dark"]. Never invert images/media. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0c0d10;
+  --ink: #f3f3f3;
+  --pale: #17181c;
+  --line: #34363d;
+  --muted: #a4a5ac;
+  --charcoal: #08090c;
+  --va-surface: #15161a;
+  --va-surface-raised: #1d1f24;
+  --va-border: #36383f;
+  --va-secondary: #b2b3b9;
+}
+html[data-theme="dark"] body { background: var(--paper); color: var(--ink); }
+html[data-theme="dark"] ::selection { background: #ececec; color: #080808; }
+html[data-theme="dark"] :is(a, button, label):focus-visible { outline-color: #e7e7ec; }
+
+/* Sticky header and responsive navigation */
+html[data-theme="dark"] .site-header {
+  background: rgba(12,13,16,.96);
+  color: #f4f4f4;
+  box-shadow: 0 1px 0 #2d2f34;
+}
+html[data-theme="dark"] .wordmark { color: #f5f5f6; }
+html[data-theme="dark"] .wordmark-dot { color: #bcbec2; }
+html[data-theme="dark"] .main-nav a { color: #b5b6ba; }
+html[data-theme="dark"] .main-nav a:hover,
+html[data-theme="dark"] .main-nav a:first-child { color: #fff; }
+html[data-theme="dark"] .nav-contact { background: #f1f1f3; color: #101114; }
+html[data-theme="dark"] .nav-contact:hover { background: #d4d5d8; }
+html[data-theme="dark"] .menu-toggle span { background: #f4f4f4; }
+@media (max-width: 800px) {
+  html[data-theme="dark"] .main-nav {
+    background: #141519;
+    box-shadow: 0 15px 28px rgba(0,0,0,.4);
+    border-top: 1px solid #36383f;
+  }
+  html[data-theme="dark"] .main-nav a { border-color: #2e3036; }
+  html[data-theme="dark"] .main-nav .mobile-contact { color: #f1f1f1; }
+}
+@media (max-width: 540px) {
+  html[data-theme="dark"] .header-inner { gap: 10px; }
+}
+
+/* General light sections and typography */
+html[data-theme="dark"] :is(.about-section, .about-landing, .work-section, .process-section,
+  .experience-section, .tool-band, .contact-area, .project-detail-page) {
+  background: var(--paper);
+  color: var(--ink);
+}
+html[data-theme="dark"] .principles-section {
+  background: radial-gradient(#22242a 1px, transparent 1px) 0 0 / 12px 12px, #101115;
+  color: var(--ink);
+  border-color: var(--va-border);
+}
+html[data-theme="dark"] :is(.hero-description, .about-copy p, .about-note, .hero-side-note,
+  .section-heading-aside p, .work-heading > p, .work-heading > p b,
+  .principles-right p, .expertise-heading p, .footer-top p) { color: var(--va-secondary); }
+html[data-theme="dark"] :is(.eyebrow, .about-microline) { border-color: #45474e; color: #bfc0c6; }
+html[data-theme="dark"] :is(.about-copy h2 span, .section-heading h2 span,
+  .expertise-heading h2 span, .principles-left h2 span) { color: #9799a1; }
+html[data-theme="dark"] .button-dark,
+html[data-theme="dark"] .button-light { background: #f2f3f5; color: #111216; }
+html[data-theme="dark"] .button-dark .button-icon,
+html[data-theme="dark"] .button-light .button-icon { background: #17181b; color: #fafafa; }
+html[data-theme="dark"] .about-text-link { border-color: #e0e1e5; }
+html[data-theme="dark"] .tool-band-inner { border-color: var(--va-border); }
+html[data-theme="dark"] .tool-intro,
+html[data-theme="dark"] .demo-disclaimer { color: #a9aab0; }
+
+/* About / portrait landing — keep profile image intact, brighten moving text */
+html[data-theme="dark"] .about-landing .about-grid::before,
+html[data-theme="dark"] .about-landing .about-grid::after { color: #e1e2e6; opacity: .18; }
+html[data-theme="dark"] .about-landing .about-copy h1.about-name { color: #fafafa; }
+html[data-theme="dark"] .about-landing .about-copy .about-alias { color: #b3b4ba; }
+html[data-theme="dark"] .about-landing .about-copy .about-alias strong { color: #fff; }
+html[data-theme="dark"] .about-landing .about-copy p.about-lead {
+  background: #1a1b20;
+  border-color: #383a40;
+  color: #d0d0d6;
+}
+html[data-theme="dark"] .about-landing .about-copy p.about-lead::before { color: #a5a7b1; }
+html[data-theme="dark"] .about-landing .about-visual {
+  background: #1a1c20;
+  box-shadow: 0 22px 55px rgba(0,0,0,.26);
+}
+html[data-theme="dark"] .about-landing .about-visual::before {
+  background: radial-gradient(circle at 30% 18%, #36383d, #15161a);
+  color: #aeb0b8;
+}
+html[data-theme="dark"] .about-microline { border-top-color: #383a40; color: #aaaeb6; }
+
+/* Legacy sections remain readable if present in a customized page */
+html[data-theme="dark"] .hero-visual { background: #22252a; }
+html[data-theme="dark"] .about-visual { background: #202227; }
+html[data-theme="dark"] .experience-entry,
+html[data-theme="dark"] .process-card,
+html[data-theme="dark"] .detail-story-grid article { background: var(--va-surface-raised); border-color: var(--va-border); }
+html[data-theme="dark"] .experience-entry :is(p, span),
+html[data-theme="dark"] .process-card p { color: #c1c3cb; }
+html[data-theme="dark"] .process-canvas { background-color: #101116; }
+html[data-theme="dark"] .experience-history,
+html[data-theme="dark"] .experience-rail { border-color: #40424a; }
+
+/* Projects gallery */
+html[data-theme="dark"] .work-project-count span,
+html[data-theme="dark"] .portfolio-group-count,
+html[data-theme="dark"] .portfolio-filter-hint,
+html[data-theme="dark"] .portfolio-entry-meta,
+html[data-theme="dark"] .portfolio-group-star { color: #adafb8; }
+html[data-theme="dark"] .portfolio-filter-bar,
+html[data-theme="dark"] .portfolio-group + .portfolio-group { border-color: var(--va-border); }
+html[data-theme="dark"] .portfolio-group-line { background: var(--va-border); }
+html[data-theme="dark"] .portfolio-filter {
+  color: #ccced3;
+  border-color: #52545b;
+  background: #18191d;
+}
+html[data-theme="dark"] .portfolio-filter:hover { border-color: #e4e4e6; color: #fff; }
+html[data-theme="dark"] .portfolio-gallery #portfolio-filter-all:checked ~ .portfolio-filter-bar label[for="portfolio-filter-all"],
+html[data-theme="dark"] .portfolio-gallery #portfolio-filter-porting:checked ~ .portfolio-filter-bar label[for="portfolio-filter-porting"],
+html[data-theme="dark"] .portfolio-gallery #portfolio-filter-gamification:checked ~ .portfolio-filter-bar label[for="portfolio-filter-gamification"],
+html[data-theme="dark"] .portfolio-gallery #portfolio-filter-software:checked ~ .portfolio-filter-bar label[for="portfolio-filter-software"] {
+  background: #f3f3f5; color: #131418; border-color: #f3f3f5;
+}
+html[data-theme="dark"] .portfolio-entry-bottom h4 { color: #f1f1f4; }
+html[data-theme="dark"] .portfolio-entry:hover .portfolio-entry-bottom h4 { color: #b2b5bf; }
+html[data-theme="dark"] .portfolio-entry-arrow { border-color: #62646b; color: #ececf0; }
+html[data-theme="dark"] .portfolio-entry:hover .portfolio-entry-arrow { background: #e9e9eb; color: #151518; border-color: #e9e9eb; }
+html[data-theme="dark"] .portfolio-entry-media,
+html[data-theme="dark"] .portfolio-thumbnail { background: #24262c; }
+html[data-theme="dark"] .portfolio-entry-view { color: #141414; background: #f5f5f5; }
+
+/* Detail / case-study pages */
+html[data-theme="dark"] .detail-breadcrumb { color: #a9abb1; }
+html[data-theme="dark"] .detail-breadcrumb a { color: #f5f5f7; border-color: #f5f5f7; }
+html[data-theme="dark"] .detail-breadcrumb strong { color: #f5f5f7; }
+html[data-theme="dark"] .detail-intro > p,
+html[data-theme="dark"] .detail-story > p,
+html[data-theme="dark"] .detail-story-grid p,
+html[data-theme="dark"] .detail-next > span:first-child { color: #b8bbc3; }
+html[data-theme="dark"] .detail-title-dot,
+html[data-theme="dark"] .detail-story h2 span { color: #a4a5af; }
+html[data-theme="dark"] .detail-aside,
+html[data-theme="dark"] .detail-aside > div,
+html[data-theme="dark"] .detail-navigation { border-color: var(--va-border); }
+html[data-theme="dark"] .detail-aside > span,
+html[data-theme="dark"] .detail-aside small,
+html[data-theme="dark"] .detail-kicker,
+html[data-theme="dark"] .detail-story-grid article > span { color: #a5a6af; }
+html[data-theme="dark"] .detail-cover { background: #202227; box-shadow: 0 28px 70px #0004; }
+html[data-theme="dark"] .detail-next strong { color: #f2f2f5; }
+html[data-theme="dark"] .detail-next-icon { color: #15161a; background: #e9ebed; }
+
+/* Footer / contact: keep its existing dark panel, darken surrounding page */
+html[data-theme="dark"] .contact-panel { background: #050608; color: #fff; }
+html[data-theme="dark"] .site-footer { color: #f1f1f3; }
+html[data-theme="dark"] .footer-links span { color: #9e9fa8; }
+html[data-theme="dark"] .footer-links a,
+html[data-theme="dark"] .footer-bottom a { color: #c7c9d0; }
+html[data-theme="dark"] .footer-links a:hover,
+html[data-theme="dark"] .footer-bottom a:hover { color: #fff; }
+html[data-theme="dark"] .footer-bottom { border-color: var(--va-border); color: #989aa4; }
+
+/* Preserve inherently dark Experience/Skills cards; only adjust outer spacing and surfaces. */
+html[data-theme="dark"] section#experience { background: #0c0d10; }
+html[data-theme="dark"] section#skills { background: #0a0b0d; }
+html[data-theme="dark"] img,
+html[data-theme="dark"] video { filter: none; }
+
+/* On narrow phones the mobile menu already contains the Contact link.
+   Reclaim header space for the theme button in BOTH Bright and Dark. */
+@media (max-width: 380px) {
+  .site-header .nav-contact { display: none; }
+  .site-header .header-inner { gap: 12px; }
+  .site-header .header-inner .wordmark { margin-right: auto; }
+  .site-header .header-inner .menu-toggle { flex: 0 0 34px; }
+}

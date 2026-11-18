@@ -1,0 +1,148 @@
+/* Local styling — leaves existing global project, About, Experience and Skills styles untouched. */
+.story { min-width: 0; }
+.kicker { display: block; font-size: 10px; font-weight: 800; letter-spacing: .14em; color: #83837e; }
+.title { font-weight: 800; font-size: clamp(38px, 5vw, 68px); line-height: 1.02; letter-spacing: -.07em; margin: 18px 0 18px; }
+.title span { color: #8a8a86; }
+.headline { margin: 0 0 28px; font-size: 16px; line-height: 1.65; color: #72726e; max-width: 680px; }
+.facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 22px; border-top: 1px solid #d8d8d4; margin: 24px 0 18px; }
+.fact { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-bottom: 1px solid #e1e1de; }
+.fact > span, .platforms > span { font-size: 10px; font-weight: 800; color: #898985; letter-spacing: .12em; }
+.fact strong { font-size: 14px; color: #1b1b1b; font-weight: 700; line-height: 1.4; }
+.platforms { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; padding: 8px 0 31px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { display: inline-block; padding: 7px 12px; border-radius: 999px; border: 1px solid #d3d3cf; color: #343431; font-size: 11px; font-weight: 700; }
+.sections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.panel { background: #f3f3f1; border: 1px solid #e4e4e1; border-radius: 16px; padding: clamp(22px, 2.4vw, 34px); min-width: 0; }
+.fullWidth { grid-column: 1 / -1; }
+.sectionTitle > span { display: block; font-size: 10px; letter-spacing: .13em; font-weight: 700; color: #8a8a85; }
+.sectionTitle h3 { font-weight: 800; letter-spacing: -.055em; line-height: 1.1; font-size: clamp(22px, 2.3vw, 30px); margin: 16px 0 20px; }
+.prose p, .reflection p { font-size: 14px; color: #686864; line-height: 1.75; margin: 0 0 13px; overflow-wrap: break-word; }
+.prose p:last-child, .reflection p:last-child { margin-bottom: 0; }
+.learningList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 30px; }
+.learningList li { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 13px; padding: 15px 0; border-top: 1px solid #dcdcd8; }
+.learningList li > span { font-size: 11px; color: #94948e; font-weight: 800; letter-spacing: .08em; padding-top: 2px; }
+.learningList li p { font-size: 13px; line-height: 1.65; color: #555550; margin: 0; }
+.reflectionGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.reflection { background: #fff; border: 1px solid #e1e1dc; border-radius: 12px; padding: 20px 22px; }
+.reflection > span { color: #92928e; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.reflection h4 { margin: 13px 0 10px; font-size: 17px; line-height: 1.25; letter-spacing: -.04em; }
+@media (max-width: 1080px) { .sections { grid-template-columns: 1fr; } .panel { grid-column: 1; } }
+@media (max-width: 720px) { .learningList, .reflectionGrid { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; } .title { font-size: clamp(36px, 9vw, 56px); } .sectionTitle h3 { font-size: 25px; } .headline { font-size: 14px; } }
+
+/* Public store listings — shared by every project with releaseLinks data. */
+.resultsPanel { background: #e9e9e6; }
+.resultIntro { color: #70706c; font-size: 14px; line-height: 1.7; margin: -2px 0 20px; }
+.releaseGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.releaseCard {
+  display: flex; align-items: center; gap: 13px; min-width: 0;
+  background: #111; color: #fff; text-decoration: none;
+  padding: 19px 17px; border-radius: 13px; border: 1px solid #222;
+  transition: background-color .2s ease, transform .2s ease, border-color .2s ease;
+}
+.releaseCard:hover, .releaseCard:focus-visible { background: #262626; border-color: #767676; transform: translateY(-2px); }
+.releaseCard:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+.releaseIcon { width: 40px; height: 40px; border-radius: 11px; flex: none; display: grid; place-items: center; border: 1px solid #575757; }
+.releaseLabel { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.releaseLabel small { font-size: 9px; letter-spacing: .13em; font-weight: 700; color: #999; }
+.releaseLabel strong { font-size: 14px; line-height: 1.3; font-weight: 750; overflow-wrap: break-word; }
+.releaseArrow { margin-left: auto; align-self: flex-start; flex: none; color: #bdbdbd; }
+@media (max-width: 920px) { .releaseGrid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .releaseCard { transition: none; } .releaseCard:hover { transform: none; } }
+
+/* VINSEN THEME PATCH START — Case Study */
+:global(html[data-theme="dark"]) .kicker,
+:global(html[data-theme="dark"]) .sectionTitle > span,
+:global(html[data-theme="dark"]) .fact > span,
+:global(html[data-theme="dark"]) .platforms > span,
+:global(html[data-theme="dark"]) .reflection > span,
+:global(html[data-theme="dark"]) .learningList li > span { color: #a8abb4; }
+:global(html[data-theme="dark"]) .title,
+:global(html[data-theme="dark"]) .sectionTitle h3,
+:global(html[data-theme="dark"]) .reflection h4,
+:global(html[data-theme="dark"]) .fact strong { color: #f1f1f4; }
+:global(html[data-theme="dark"]) .title span { color: #b2b4bc; }
+:global(html[data-theme="dark"]) .headline,
+:global(html[data-theme="dark"]) .resultIntro,
+:global(html[data-theme="dark"]) .prose p,
+:global(html[data-theme="dark"]) .reflection p,
+:global(html[data-theme="dark"]) .learningList li p { color: #c6c8cf; }
+:global(html[data-theme="dark"]) .facts { border-color: #393b42; }
+:global(html[data-theme="dark"]) .fact,
+:global(html[data-theme="dark"]) .learningList li { border-color: #393b42; }
+:global(html[data-theme="dark"]) .chip {
+  border-color: #54565e;
+  color: #e1e2e6;
+  background: #24262b;
+}
+:global(html[data-theme="dark"]) .panel,
+:global(html[data-theme="dark"]) .resultsPanel {
+  background: #1a1c21;
+  border-color: #3b3d44;
+  color: #f1f1f3;
+}
+:global(html[data-theme="dark"]) .reflection { background: #24262b; border-color: #41444d; }
+:global(html[data-theme="dark"]) .releaseCard { background: #0d0e11; color: #fff; border-color: #3f4149; }
+:global(html[data-theme="dark"]) .releaseCard:hover { background: #26282d; border-color: #a3a5ad; }
+:global(html[data-theme="dark"]) .releaseCard:focus-visible { outline-color: #eceef0; }
+/* VINSEN THEME PATCH END — Case Study */
+
+/* VINSEN THEME V3 CASE STUDY — START */
+:global(html[data-theme="dark"]) .panel,
+:global(html[data-theme="dark"]) .resultsPanel,
+:global(html[data-theme="dark"]) .panel,
+:global(html[data-theme="dark"]) .resultsPanel {
+  background: #1b1d22 !important; color: #f2f3f5 !important; border-color: #40434b !important;
+}
+:global(html[data-theme="dark"]) .title,
+:global(html[data-theme="dark"]) .sectionTitle h3,
+:global(html[data-theme="dark"]) .reflection h4,
+:global(html[data-theme="dark"]) .fact strong,
+:global(html[data-theme="dark"]) .title,
+:global(html[data-theme="dark"]) .sectionTitle h3,
+:global(html[data-theme="dark"]) .reflection h4,
+:global(html[data-theme="dark"]) .fact strong {
+  color: #f3f3f5 !important;
+}
+:global(html[data-theme="dark"]) .headline,
+:global(html[data-theme="dark"]) .resultIntro,
+:global(html[data-theme="dark"]) .prose p,
+:global(html[data-theme="dark"]) .learningList li p,
+:global(html[data-theme="dark"]) .reflection p,
+:global(html[data-theme="dark"]) .headline,
+:global(html[data-theme="dark"]) .resultIntro,
+:global(html[data-theme="dark"]) .prose p,
+:global(html[data-theme="dark"]) .learningList li p,
+:global(html[data-theme="dark"]) .reflection p {
+  color: #c2c5cd !important;
+}
+:global(html[data-theme="dark"]) .reflection,
+:global(html[data-theme="dark"]) .reflection {
+  background: #25272e !important; border-color: #454952 !important;
+}
+:global(html[data-theme="dark"]) .chip,
+:global(html[data-theme="dark"]) .chip {
+  background: #262831 !important; border-color: #51545c !important; color: #e2e4e9 !important;
+}
+:global(html[data-theme="dark"]) .facts,
+:global(html[data-theme="dark"]) .fact,
+:global(html[data-theme="dark"]) .learningList li,
+:global(html[data-theme="dark"]) .facts,
+:global(html[data-theme="dark"]) .fact,
+:global(html[data-theme="dark"]) .learningList li {
+  border-color: #40434b !important;
+}
+:global(html[data-theme="dark"]) .releaseCard,
+:global(html[data-theme="dark"]) .releaseCard {
+  background: #0b0c10 !important; border-color: #44474f !important; color: #fff !important;
+}
+:global(html[data-theme="dark"]) .kicker,
+:global(html[data-theme="dark"]) .fact > span,
+:global(html[data-theme="dark"]) .sectionTitle > span,
+:global(html[data-theme="dark"]) .platforms > span,
+:global(html[data-theme="dark"]) .kicker,
+:global(html[data-theme="dark"]) .fact > span,
+:global(html[data-theme="dark"]) .sectionTitle > span,
+:global(html[data-theme="dark"]) .platforms > span {
+  color: #abaeb7 !important;
+}
+/* VINSEN THEME V3 CASE STUDY — END */

@@ -1,0 +1,74 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  isolation: isolate;
+}
+/* Do not use display:none: native label toggling needs an actual input. */
+.checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  pointer-events: none;
+  margin: 0;
+}
+.pill {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 15px;
+  border: 1px solid #dbdbd8;
+  border-radius: 999px;
+  background: #f8f8f6;
+  color: #171717;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.pill:hover { border-color: #6e6e6e; }
+.checkbox:focus-visible + .pill { outline: 2px solid currentColor; outline-offset: 3px; }
+.pill svg { display: block; flex: 0 0 auto; }
+.sun, .darkText { display: none !important; }
+/* Native checkbox state controls visual confirmation even if React JS fails. */
+.checkbox:checked + .pill {
+  color: #f2f2f2;
+  background: #222428;
+  border-color: #4a4c50;
+}
+.checkbox:checked + .pill .moon,
+.checkbox:checked + .pill .brightText { display: none !important; }
+.checkbox:checked + .pill .sun,
+.checkbox:checked + .pill .darkText { display: inline-block !important; }
+@media (max-width: 1100px) {
+  .pill { min-width: 42px; width: 42px; padding: 0; }
+  .pill .brightText, .pill .darkText,
+  .checkbox:checked + .pill .brightText,
+  .checkbox:checked + .pill .darkText { display: none !important; }
+}
+@media (max-width: 540px) {
+  .pill { min-height: 36px; min-width: 36px; width: 36px; }
+  .pill svg { width: 17px; height: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .pill { transition: none; } }
+
+/* VINSEN V41 NO-SCROLL INPUT — START */
+.checkbox {
+  position: fixed !important;
+  inset: 0 auto auto 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+}
+/* VINSEN V41 NO-SCROLL INPUT — END */

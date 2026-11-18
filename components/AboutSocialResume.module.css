@@ -1,0 +1,130 @@
+/* About Me social row: grayscale, rounded-pill, keyboard accessible. */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  margin: -16px 0 32px;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.socialLink,
+.resumeLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  border-radius: 100px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.socialLink {
+  padding: 0 14px;
+  color: #1a1a1a;
+  border: 1px solid #d1d1ce;
+  background: #fff;
+}
+
+.socialLink svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+.socialLink:hover {
+  border-color: #121212;
+  background: #121212;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.resumeLink {
+  padding: 0 16px;
+  color: #fff;
+  border: 1px solid #111;
+  background: #111;
+}
+
+.documentIcon,
+.arrowIcon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.arrowIcon { margin-left: 2px; }
+
+.resumeLink:hover {
+  color: #111;
+  background: #f0f0ee;
+  transform: translateY(-2px);
+}
+
+.socialLink:focus-visible,
+.resumeLink:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+  .row { margin: -6px 0 26px; gap: 10px; }
+  .socials { gap: 7px; }
+  .socialLink,
+  .resumeLink { min-height: 40px; font-size: 11px; }
+  .socialLink { padding: 0 11px; }
+  .resumeLink { padding: 0 14px; }
+  .socialLink svg { width: 16px; height: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socialLink,
+  .resumeLink { transition: none; }
+  .socialLink:hover,
+  .resumeLink:hover { transform: none; }
+}
+
+/* VINSEN THEME PATCH START — Social and Resume */
+:global(html[data-theme="dark"]) .socialLink {
+  color: #e8e8ee;
+  background: #202228;
+  border-color: #53565e;
+}
+:global(html[data-theme="dark"]) .socialLink:hover {
+  color: #0d0e11;
+  background: #f2f2f4;
+  border-color: #f2f2f4;
+}
+:global(html[data-theme="dark"]) .resumeLink {
+  color: #101115;
+  background: #f1f1f3;
+  border-color: #f1f1f3;
+}
+:global(html[data-theme="dark"]) .resumeLink:hover { color: #f7f7f9; background: #2e3037; border-color: #777981; }
+:global(html[data-theme="dark"]) .socialLink:focus-visible,
+:global(html[data-theme="dark"]) .resumeLink:focus-visible { outline-color: #f1f1f3; }
+/* VINSEN THEME PATCH END — Social and Resume */
+
+/* VINSEN THEME V3 ABOUT SOCIAL — START */
+:global(html[data-theme="dark"]) .socialLink,
+:global(html[data-theme="dark"]) .socialLink {
+  background: #202229 !important; border-color: #474a52 !important; color: #f0f0f3 !important;
+}
+:global(html[data-theme="dark"]) .resumeLink,
+:global(html[data-theme="dark"]) .resumeLink {
+  background: #f0f1f3 !important; color: #121318 !important; border-color: #f0f1f3 !important;
+}
+/* VINSEN THEME V3 ABOUT SOCIAL — END */
