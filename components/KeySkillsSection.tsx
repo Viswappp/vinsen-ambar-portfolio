@@ -137,12 +137,8 @@ export function KeySkillsSection() {
           <div>
             <span className={styles.eyebrow}>SKILLS &amp; TOOLS</span>
             <h2 id="key-skills-heading" className={styles.title}>
-              Quality is built on <span>the details.</span>
+              Quality Assurance
             </h2>
-          </div>
-          <div className={styles.intro}>
-            <strong>10 KEY SKILLS · 16 TOOLS</strong>
-            <p>QA methods, platform experience, documentation, and the tools behind reliable releases.</p>
           </div>
         </div>
         {/* Native radio controls keep the two views functional without hydration. */}

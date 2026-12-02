@@ -28,7 +28,7 @@ export function Header({ home = true }: { home?: boolean }) {
           ))}
           <a className="mobile-contact" href={target("#contact")} onClick={() => setOpen(false)}>Let’s talk <ArrowUpRight /></a>
         </nav>
-        <a href={target("#contact")} className="nav-contact">Contact me <ArrowUpRight /></a>
+        <a href={target("#about")} className="nav-contact">Contact me <ArrowUpRight /></a>
         <ThemeToggle />
         <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((v) => !v)}>
           <span /><span />

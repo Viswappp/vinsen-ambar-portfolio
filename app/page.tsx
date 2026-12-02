@@ -44,7 +44,7 @@ export default function HomePage() {
       <section className="work-section" id="projects" aria-labelledby="work-heading">
         <div className="shell">
           <div className="work-heading section-heading">
-            <div><Eyebrow>PROJECT</Eyebrow><h2 id="work-heading">Explore my<br /><span>projects.</span></h2></div>
+            <div><Eyebrow>PROJECT</Eyebrow><h2 id="work-heading">My Projects<br/></h2></div>
             <div className="work-project-count"><strong>{String(projects.length).padStart(2, "0")}</strong><span>PROJECTS ACROSS<br />{projectCategories.length} CATEGORIES</span></div>
           </div>
           <ProjectGallery />
@@ -55,7 +55,7 @@ export default function HomePage() {
 
       <section className="principles-section" aria-labelledby="principles-heading">
         <div className="shell principles-grid">
-          <div className="principles-left"><Eyebrow>THE PHILOSOPHY</Eyebrow><h2 id="principles-heading">One Simple<br /><span>Philosophy.</span></h2></div>
+          <div className="principles-left"><Eyebrow>PHILOSOPHY</Eyebrow><h2 id="principles-heading">One Simple<br /><span>Philosophy.</span></h2></div>
           <div className="principles-right"><span className="quote-mark">“</span><blockquote>“Quality doesn’t begin and end with the product. It begins with the environment in which the product is made.”</blockquote><div className="principles-divider" /><span className="principles-signature">Mark Marchesini / Quality Mindset</span></div>
         </div>
       </section>
