@@ -9,7 +9,6 @@ const navItems = [
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
 ];
 
 export function Header({ home = true }: { home?: boolean }) {
@@ -26,7 +25,7 @@ export function Header({ home = true }: { home?: boolean }) {
           {navItems.map((item) => (
             <a key={item.href} href={target(item.href)} onClick={() => setOpen(false)}>{item.label}</a>
           ))}
-          <a className="mobile-contact" href={target("#contact")} onClick={() => setOpen(false)}>Let’s talk <ArrowUpRight /></a>
+          <a className="mobile-contact" href={target("#about")} onClick={() => setOpen(false)}>Let’s talk <ArrowUpRight /></a>
         </nav>
         <a href={target("#about")} className="nav-contact">Contact me <ArrowUpRight /></a>
         <ThemeToggle />
