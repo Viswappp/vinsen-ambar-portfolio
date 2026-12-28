@@ -1,0 +1,135 @@
+/* Feedback stays local to the control. The reading indicator needs no scroll listener. */
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes menu-enter {
+  from { opacity: .6; translate: 0 -6px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root block)) {
+    .site-header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--ink);
+      opacity: .65;
+      pointer-events: none;
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  .main-nav.nav-open { animation: menu-enter 180ms ease-out; }
+
+  .portfolio-entry-media {
+    transition: translate 240ms ease, box-shadow 240ms ease;
+  }
+
+  .portfolio-entry-arrow svg, .detail-next-icon svg, .button-icon svg, .nav-contact svg {
+    transition: translate 200ms ease;
+  }
+
+  .portfolio-entry:focus-visible .portfolio-entry-media {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .portfolio-entry:hover .portfolio-entry-media {
+      translate: 0 -4px;
+      box-shadow: 0 12px 24px -12px rgb(0 0 0 / 35%);
+    }
+
+    .portfolio-entry:hover .portfolio-entry-arrow svg,
+    .detail-next:is(:hover, :focus-visible) svg,
+    .button:is(:hover, :focus-visible) svg,
+    .nav-contact:is(:hover, :focus-visible) svg {
+      translate: 2px -2px;
+    }
+
+    .main-nav a:not(.mobile-contact), .detail-back, .footer-bottom a, .detail-breadcrumb a {
+      position: relative;
+    }
+
+    :is(.main-nav a:not(.mobile-contact), .detail-back, .footer-bottom a, .detail-breadcrumb a)::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -4px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms ease;
+    }
+
+    :is(.main-nav a, .detail-back, .footer-bottom a, .detail-breadcrumb a):is(:hover, :focus-visible)::after {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .portfolio-entry:active .portfolio-entry-media { scale: .985; }
+    .portfolio-entry-media { transition: scale 120ms ease; }
+  }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .portfolio-entry:is(:hover, :focus-visible) .portfolio-thumbnail img,
+  .portfolio-entry:is(:hover, :focus-visible) .portfolio-thumbnail::after,
+  .nav-contact:hover, .button:hover {
+    transform: none;
+  }
+}
+
+/* Keep moving titles from showing through the sticky navigation. */
+html .site-header, html[data-theme="dark"] .site-header {
+  background: var(--paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+
+/* Small accents move independently of the content and controls. */
+@media (prefers-reduced-motion: no-preference) {
+  .contact-spark { animation: spark-turn 28s linear infinite; }
+  .contact-glow { animation: glow-drift 8s ease-in-out infinite alternate; }
+  .portfolio-group-star { animation: spark-turn 18s linear infinite; }
+  .portfolio-group-line, .principles-divider {
+    position: relative;
+    overflow: hidden;
+  }
+  :is(.portfolio-group-line, .principles-divider)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--ink), transparent);
+    opacity: .65;
+    animation: light-pass 6s ease-in-out infinite;
+  }
+  @supports (animation-timeline: view()) {
+    .quote-mark {
+      display: inline-block;
+      animation: quote-float linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes spark-turn { to { rotate: 360deg; } }
+@keyframes glow-drift {
+  from { translate: -15% 8%; opacity: .65; }
+  to { translate: 15% -8%; opacity: 1; }
+}
+@keyframes light-pass {
+  0% { transform: translateX(-100%); }
+  65%, 100% { transform: translateX(100%); }
+}
+@keyframes quote-float {
+  from { translate: 0 8px; rotate: -8deg; }
+  to { translate: 0 -8px; rotate: 8deg; }
+}

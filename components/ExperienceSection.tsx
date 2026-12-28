@@ -1,10 +1,11 @@
 import { experiences } from "@/data/experience";
+import { ExperienceLabel } from "./ExperienceLabel";
 import styles from "./ExperienceSection.module.css";
 
 /**
- * Fully functional, JavaScript-independent experience slider.
+ * Experience slider with native radio controls as a no-script fallback.
  * Native radios drive the visible card, timeline dots, and navigation controls.
- * No React state or client hydration is needed for clicks to work.
+ * ExperienceLabel keeps pointer activation from scrolling to a hidden input.
  *
  * To add more than five roles, extend the radio selectors in the CSS module.
  */
@@ -55,7 +56,7 @@ export function ExperienceSection() {
         ))}
 
         <div className={styles.layout}>
-          <div className={styles.intro}>
+          <div data-reveal className={styles.intro}>
             <span className={styles.eyebrow}>EXPERIENCE</span>
             <h2 id="experience-heading">
               Experience That I Gained
@@ -66,13 +67,27 @@ export function ExperienceSection() {
             <div className={styles.introFooter}>
               <strong>2022 — PRESENT</strong>
             </div>
+            <svg className={styles.orbit} viewBox="0 0 400 300" fill="none" aria-hidden="true">
+              {[-32, 0, 32].map((angle) => (
+                <ellipse key={angle} cx="200" cy="150" rx="177" ry="66"
+                  transform={`rotate(${angle} 200 150)`} stroke="currentColor" strokeOpacity=".28" />
+              ))}
+              <g>
+                {[-32, 0, 32].map((angle, index) => (
+                  <ellipse key={angle} className={styles.orbitTrail} cx="200" cy="150"
+                    rx="177" ry="66" pathLength="1000" strokeDasharray="6 74 30 890"
+                    transform={`rotate(${angle} 200 150)`} style={{ animationDelay: `-${index * 4}s` }} />
+                ))}
+              </g>
+              <path className={styles.orbitCore} d="M200 116Q202 148 234 150Q202 152 200 184Q198 152 166 150Q198 148 200 116Z" />
+            </svg>
           </div>
 
-          <div className={styles.history}>
+          <div data-reveal className={styles.history}>
             <div className={styles.timeline} aria-label="Choose a professional experience">
               <span className={styles.rail} aria-hidden="true" />
               {experiences.map((item, index) => (
-                <label
+                <ExperienceLabel
                   key={item.id}
                   htmlFor={`experience-select-${index}`}
                   className={styles.timelineDot}
@@ -82,7 +97,7 @@ export function ExperienceSection() {
                   <span className={styles.srOnly}>
                     {`Experience ${index + 1}: ${item.role} at ${item.company}`}
                   </span>
-                </label>
+                </ExperienceLabel>
               ))}
             </div>
 
@@ -139,28 +154,28 @@ export function ExperienceSection() {
 
                       <div className={styles.controlButtons}>
                         {index > 0 ? (
-                          <label
+                          <ExperienceLabel
                             className={styles.navButton}
                             htmlFor={`experience-select-${index - 1}`}
                             title="View newer experience"
                           >
                             <Arrow direction="up" />
                             <span className={styles.srOnly}>Newer experience</span>
-                          </label>
+                          </ExperienceLabel>
                         ) : (
                           <span className={`${styles.navButton} ${styles.navDisabled}`} aria-hidden="true">
                             <Arrow direction="up" />
                           </span>
                         )}
                         {index < experiences.length - 1 ? (
-                          <label
+                          <ExperienceLabel
                             className={styles.navButton}
                             htmlFor={`experience-select-${index + 1}`}
                             title="View older experience"
                           >
                             <Arrow direction="down" />
                             <span className={styles.srOnly}>Older experience</span>
-                          </label>
+                          </ExperienceLabel>
                         ) : (
                           <span className={`${styles.navButton} ${styles.navDisabled}`} aria-hidden="true">
                             <Arrow direction="down" />

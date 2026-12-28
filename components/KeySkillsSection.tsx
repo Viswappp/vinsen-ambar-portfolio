@@ -133,7 +133,22 @@ export function KeySkillsSection() {
   return (
     <section id="skills" className={styles.section} aria-labelledby="key-skills-heading">
       <div className={`shell ${styles.container}`}>
-        <div className={styles.heading}>
+        <svg className={styles.wave} viewBox="0 0 600 300" fill="none" aria-hidden="true">
+          {[1, -1].map((direction) => (
+            <g key={direction}>
+              {Array.from({ length: 13 }, (_, i) => {
+                const amplitude = direction * (125 - i * 7);
+                const y = 114 + i * 6;
+                return (
+                  <path key={i} d={`M0 ${y} c80 ${amplitude} 160 ${-amplitude} 240 0
+                    s160 ${-amplitude} 240 0 s160 ${-amplitude} 240 0
+                    s160 ${-amplitude} 240 0 s160 ${-amplitude} 240 0`} />
+                );
+              })}
+            </g>
+          ))}
+        </svg>
+        <div data-reveal className={styles.heading}>
           <div>
             <span className={styles.eyebrow}>SKILLS &amp; TOOLS</span>
             <h2 id="key-skills-heading" className={styles.title}>
@@ -170,7 +185,7 @@ export function KeySkillsSection() {
             <div className={styles.skillsPanel}>
               <div className={styles.grid}>
                 {keySkills.map((skill, index) => (
-                  <article className={styles.card} key={skill.title}>
+                  <article data-reveal className={styles.card} key={skill.title}>
                     <div className={styles.cardTop}>
                       <span className={styles.icon}><SkillIcon name={skill.icon} /></span>
                       <span className={styles.number}>{String(index + 1).padStart(2, "0")} / {String(keySkills.length).padStart(2, "0")}</span>
@@ -199,7 +214,7 @@ export function KeySkillsSection() {
               </div>
               <div className={styles.toolsGrid}>
                 {qaTools.map((tool, index) => (
-                  <article className={styles.toolCard} key={tool.name}>
+                  <article data-reveal className={styles.toolCard} key={tool.name}>
                     <div className={styles.toolCardTop}>
                       <span className={styles.toolIcon}><QAToolIcon name={tool.icon} /></span>
                       <span className={styles.number}>{String(index + 1).padStart(2, "0")} / {qaTools.length}</span>

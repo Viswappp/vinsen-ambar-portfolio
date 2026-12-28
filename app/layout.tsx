@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { themeBootstrap } from "@/lib/themeBootstrap";
 import "./globals.css";
 import "./theme-dark.css";
+import "./motion.css";
+import { ScrollMotion } from "@/components/ScrollMotion";
 
 export const metadata: Metadata = {
   title: "Vinsen Ambar — QA Engineer Portfolio",
@@ -22,7 +24,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: themeBootstrap }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ScrollMotion />
+      </body>
     </html>
   );
 }

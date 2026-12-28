@@ -135,7 +135,7 @@ export function ProjectCaseStudy({ project, caseStudy }: Props) {
         <p className={styles.headline}>{caseStudy.headline}</p>
       )}
 
-      <div className={styles.facts} aria-label="Project information">
+      <div data-reveal className={styles.facts} aria-label="Project information">
         <div className={styles.fact}>
           <span>COMPANY</span>
           <strong>{caseStudy.company}</strong>

@@ -159,13 +159,14 @@
 .dotCenter { width: 7px; height: 7px; border-radius: 50%; background: #777; }
 
 /* The native radio selector preserves working click and keyboard navigation. */
-.card { display: none; }
+/* Share one grid cell so the tallest entry sets a stable height at each width. */
+.card { display: flex; grid-area: 1 / 1; visibility: hidden; }
 .radio:nth-of-type(1):checked ~ .layout .card:nth-child(1),
 .radio:nth-of-type(2):checked ~ .layout .card:nth-child(2),
 .radio:nth-of-type(3):checked ~ .layout .card:nth-child(3),
 .radio:nth-of-type(4):checked ~ .layout .card:nth-child(4),
 .radio:nth-of-type(5):checked ~ .layout .card:nth-child(5) {
-  display: flex;
+  visibility: visible;
   animation: experienceFadeIn .2s ease both;
 }
 .radio:nth-of-type(1):checked ~ .layout .timelineDot:nth-of-type(1),
@@ -198,7 +199,7 @@
 }
 
 .sliderMain, .sliderViewport { min-width: 0; }
-.sliderViewport { border-radius: 16px; }
+.sliderViewport { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
 .card {
   flex-direction: column;
   min-height: 480px;
@@ -319,7 +320,7 @@
   .intro { padding-top: 0; }
   .intro h2 { margin: 23px 0; font-size: clamp(41px, 7vw, 61px); }
   .intro > p { max-width: 560px; }
-  .introFooter { margin-top: 27px; }
+  .introFooter { margin-top: 36px; }
   .history { max-width: 700px; }
   .timeline { height: 430px; }
   .card { min-height: 430px; }
@@ -381,3 +382,42 @@
   background: radial-gradient(ellipse at 78% 49%, #1a1c21 0%, #0d0e11 62%, #090a0d 100%) !important;
 }
 /* VINSEN THEME V3 EXPERIENCE — END */
+
+
+/* The illustration sits outside the card grid and never affects its dimensions. */
+.orbit {
+  display: block;
+  width: min(95%, 420px);
+  margin: 24px auto 0;
+  pointer-events: none;
+  color: #fff;
+  transform-origin: center;
+}
+.orbitCore { fill: var(--lime); }
+.orbitTrail { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.orbitTrail:nth-child(2) { stroke: var(--lime); }
+
+@media (max-width: 800px) {
+  .intro { position: relative; }
+  .orbit { position: absolute; width: min(34%, 78px); right: 0; bottom: -22px; margin: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit { transition: rotate 850ms cubic-bezier(.2,.7,.2,1); }
+  .radio:nth-of-type(2):checked ~ .layout .orbit { rotate: 15deg; }
+  .radio:nth-of-type(3):checked ~ .layout .orbit { rotate: 30deg; }
+  .radio:nth-of-type(4):checked ~ .layout .orbit { rotate: 45deg; }
+  .radio:nth-of-type(5):checked ~ .layout .orbit { rotate: 60deg; }
+  .orbitTrail { animation: travel 11s linear infinite; }
+  .orbitTrail:nth-child(2) { animation-duration: 15s; animation-direction: reverse; }
+  .orbitTrail:nth-child(3) { animation-duration: 19s; }
+  .orbitCore {
+    transform-origin: center;
+    animation: turn 24s linear infinite;
+  }
+  .shell::before { animation: ripple 10s ease-in-out infinite alternate; }
+}
+
+@keyframes travel { to { stroke-dashoffset: -1000; } }
+@keyframes turn { to { rotate: 360deg; } }
+@keyframes ripple { to { transform: translate(-5%, 6%) scale(1.12); opacity: .42; } }

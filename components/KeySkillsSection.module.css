@@ -224,3 +224,41 @@
   background: #17191e !important; border-color: #41444b !important;
 }
 /* VINSEN THEME V3 SKILLS — END */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .decorativeArrow, .toolIcon { transition: rotate 280ms ease; }
+  .card:hover .decorativeArrow { rotate: 45deg; }
+  .toolCard:hover .toolIcon { rotate: -6deg; }
+}
+
+@media (hover: none) {
+  .card:hover, .toolCard:hover { transform: none; }
+}
+
+
+/* Each wave repeats after exactly 480 SVG units. */
+.section { overflow: clip; }
+.wave {
+  position: absolute;
+  pointer-events: none;
+  right: -9%;
+  top: -72px;
+  width: 55%;
+  color: #fff;
+  opacity: .68;
+  mask-image: linear-gradient(90deg, transparent, black 40%);
+}
+.wave path { stroke: currentColor; stroke-opacity: .34; }
+.wave path:nth-child(9) { stroke: var(--lime); stroke-opacity: .9; }
+@media (max-width: 800px) {
+  .wave { width: 72%; top: -76px; right: -16%; opacity: .44; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wave { transition: transform 700ms cubic-bezier(.2,.7,.3,1); }
+  .wave g { animation: stream 16s linear infinite; }
+  .wave g + g { animation-duration: 22s; animation-direction: reverse; }
+  .container:has(.toolsRadio:checked) .wave { transform: rotate(-12deg) translateY(12%); }
+  .container:has(.toolsRadio:checked) .wave g { animation-direction: reverse; }
+  .container:has(.toolsRadio:checked) .wave g + g { animation-direction: normal; }
+}
+@keyframes stream { to { transform: translateX(-480px); } }
